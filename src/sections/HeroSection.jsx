@@ -55,10 +55,13 @@ const HeroSection = () => {
           </div>
 
           <p className="hero-description">
-            Saya mengolah data menjadi informasi yang bermakna
-            serta membangun pengalaman digital modern melalui
-            teknologi, kreativitas, dan proses belajar berkelanjutan.
-          </p>
+  Saya merupakan mahasiswa Sistem Informasi yang memiliki minat
+  pada pengembangan web dan data science. Saya berfokus membangun
+  aplikasi web yang fungsional serta mengolah dan menganalisis
+  data untuk menghasilkan informasi yang bernilai. Saya senantiasa
+  mengembangkan kemampuan teknis melalui berbagai proyek dan
+  pembelajaran berkelanjutan.
+</p>
 
           {/* TOMBOL */}
 

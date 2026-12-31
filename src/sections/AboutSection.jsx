@@ -11,47 +11,46 @@ import {
 
 const highlights = [
   {
-    icon: GraduationCap,
-    title: "Education",
-    description: "Information Systems",
     number: "01",
+    icon: GraduationCap,
+    title: "Pendidikan",
+    description: "Sistem Informasi",
   },
   {
-    icon: Target,
-    title: "Specialization",
-    description: "Data Science & Web Development",
     number: "02",
+    icon: Target,
+    title: "Bidang Keahlian",
+    description: "Data Science & Pengembangan Web",
   },
   {
-    icon: Lightbulb,
-    title: "Interests",
-    description: "Data Analytics, AI & Technology",
     number: "03",
+    icon: Lightbulb,
+    title: "Minat",
+    description: "Analisis Data, AI & Teknologi",
   },
 ];
 
 const education = [
   {
-    school: "Budi Luhur University",
-    degree: "Bachelor of Information Systems",
-    period: "2024 — Present",
-    level: "Undergraduate",
-    current: true,
+    school: "Universitas Budi Luhur",
+    major: "S1 Sistem Informasi",
+    period: "2024 – Sekarang",
+    status: "Sedang Menempuh Pendidikan",
   },
   {
     school: "SMAN 32 Jakarta Selatan",
-    degree: "Senior High School",
+    major: "Sekolah Menengah Atas",
     period: "Alumni",
-    level: "High School",
-    current: false,
+    status: "Telah Menyelesaikan Pendidikan",
   },
 ];
 
-export default function AboutSection() {
+const AboutSection = () => {
   return (
     <section id="about" className="content-section about-section">
       <div className="section-container">
 
+        {/* JUDUL BAGIAN */}
         <motion.div
           className="section-heading"
           initial={{ opacity: 0, y: 25 }}
@@ -59,64 +58,78 @@ export default function AboutSection() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <span className="section-label">01 — ABOUT ME</span>
           <h2>
-            Get to Know <span>Me Better.</span>
+            Mengenal <span>Saya Lebih Dekat.</span>
           </h2>
+
           <p>
-            A little introduction about who I am,
-            what I do, and what drives me.
+            Profil singkat, latar belakang pendidikan, dan
+            perjalanan saya dalam bidang teknologi informasi.
           </p>
         </motion.div>
 
-        <div className="about-grid">
-
+        {/* PROFIL SINGKAT */}
+        <div className="about-profile-top">
           <motion.div
-            className="about-description"
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            className="about-profile-card"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.7 }}
           >
-            <div className="about-profile-top">
+            <div className="about-profile-header">
               <div className="about-icon">
-                <UserRound size={27} />
+                <UserRound size={25} />
               </div>
 
-              <span className="about-status">
+              <div className="about-status">
                 <span className="status-dot" />
-                ABOUT MYSELF
-              </span>
+                PROFIL SINGKAT
+              </div>
             </div>
 
-            <h3>Hello, I'm Dafa!</h3>
+            <div className="about-profile-content">
+              <h3>Mohamad Dafa Pamungkas</h3>
 
-            <p>
-              I am a student of Information Systems at
-              Budi Luhur University with a strong interest
-              in Data Science and Web Development.
-            </p>
+              <h4>Profil Singkat</h4>
 
-            <p>
-              I enjoy exploring data, discovering meaningful
-              insights, and building modern web applications.
-              I continuously develop my skills through
-              academic projects, independent learning,
-              and practical experimentation.
-            </p>
+              <p>
+                Mahasiswa Sistem Informasi Universitas Budi Luhur
+                yang memiliki ketertarikan pada bidang Data Science,
+                Data Analysis, Web Development, dan Artificial
+                Intelligence. Memiliki pengalaman dalam mengerjakan
+                berbagai proyek akademik, seperti pengembangan
+                aplikasi berbasis web, pengolahan dan analisis data,
+                perancangan database, serta pemodelan sistem
+                informasi.
+              </p>
+
+              <p>
+                Memiliki pemahaman dasar dalam penggunaan Python,
+                PHP, SQL, HTML, CSS, dan Bootstrap. Terbiasa
+                menggunakan tools pendukung pengolahan data serta
+                menyusun dokumentasi teknis. Selain aktif dalam
+                kegiatan organisasi kemahasiswaan, memiliki
+                pengalaman dalam koordinasi tim, kepanitiaan, dan
+                pengelolaan kegiatan. Mampu bekerja secara mandiri
+                maupun kolaboratif, adaptif terhadap teknologi baru,
+                serta memiliki motivasi tinggi untuk terus
+                mengembangkan kompetensi di bidang teknologi
+                informasi.
+              </p>
+            </div>
 
             <div className="about-signature">
               <div>
-                <span>Mohamad Dafa Pamungkas</span>
-                <small>
-                  Data Science & Web Development Enthusiast
-                </small>
+                <strong>Mohamad Dafa Pamungkas</strong>
+                <span>Mahasiswa Sistem Informasi</span>
               </div>
 
               <ArrowUpRight size={23} />
             </div>
           </motion.div>
 
+          {/* INFORMASI SINGKAT */}
           <div className="about-highlights">
             {highlights.map((item, index) => {
               const Icon = item.icon;
@@ -124,11 +137,14 @@ export default function AboutSection() {
               return (
                 <motion.div
                   className="about-highlight-card"
-                  key={item.title}
+                  key={item.number}
                   initial={{ opacity: 0, x: 25 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.12 }}
+                  transition={{
+                    duration: 0.5,
+                    delay: index * 0.12,
+                  }}
                 >
                   <span className="highlight-number">
                     {item.number}
@@ -139,77 +155,71 @@ export default function AboutSection() {
                   </div>
 
                   <div className="highlight-content">
-                    <h4>{item.title}</h4>
+                    <h3>{item.title}</h3>
                     <p>{item.description}</p>
                   </div>
                 </motion.div>
               );
             })}
           </div>
-
         </div>
 
-        {/* EDUCATION TIMELINE */}
+        {/* RIWAYAT PENDIDIKAN */}
+        <motion.div
+          className="education-wrapper"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
+          <div className="education-heading">
+            <div className="about-icon">
+              <School size={24} />
+            </div>
 
-        <div className="education-wrapper">
-
-          <motion.div
-            className="education-heading"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <span className="section-label">MY BACKGROUND</span>
-            <h3>Academic Journey</h3>
-            <p>
-              My educational journey and academic background.
-            </p>
-          </motion.div>
+            <div>
+              <span className="section-label">
+                LATAR BELAKANG
+              </span>
+              <h3>Riwayat Pendidikan</h3>
+            </div>
+          </div>
 
           <div className="education-timeline">
             {education.map((item, index) => (
-              <motion.div
-                className={`education-card ${
-                  item.current ? "education-current" : ""
-                }`}
-                key={item.school}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.15 }}
-              >
+              <div className="education-card" key={item.school}>
                 <div className="education-marker">
-                  <div className="education-icon">
-                    <School size={22} />
-                  </div>
+                  <GraduationCap size={20} />
                 </div>
 
                 <div className="education-info">
                   <div className="education-meta">
                     <span className="education-level">
-                      {item.level}
+                      {index === 0
+                        ? "Perguruan Tinggi"
+                        : "Sekolah Menengah Atas"}
                     </span>
 
-                    {item.current && (
-                      <span className="education-current-badge">
-                        Currently Studying
-                      </span>
-                    )}
+                    <span className="education-period">
+                      {item.period}
+                    </span>
                   </div>
 
                   <h4>{item.school}</h4>
-                  <p>{item.degree}</p>
+                  <p>{item.major}</p>
 
-                  <span className="education-period">
-                    {item.period}
+                  <span className="education-current-badge">
+                    {item.status}
                   </span>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
-        </div>
+        </motion.div>
 
       </div>
     </section>
   );
-}
+};
+
+export default AboutSection;

@@ -1,41 +1,53 @@
 
 import { motion } from "framer-motion";
 import {
-  BriefcaseBusiness,
   Code2,
   Database,
   ArrowUpRight,
+  Award,
+  ExternalLink,
+  GraduationCap,
 } from "lucide-react";
 
 const experiences = [
   {
     number: "01",
-    title: "Academic & Personal Projects",
-    period: "2024 — Present",
-    category: "PROJECT EXPERIENCE",
+    title: "Proyek Akademik & Pribadi",
+    period: "2024 — Sekarang",
+    category: "PENGALAMAN PROYEK",
     description:
-      "Developing web applications and exploring data science through academic and personal projects.",
+      "Mengembangkan aplikasi berbasis web serta mengeksplorasi bidang sains data melalui berbagai proyek akademik dan pribadi.",
     icon: Code2,
-    tags: ["Web Development", "Programming", "Project Development"],
+    tags: [
+      "Pengembangan Web",
+      "Pemrograman",
+      "Pengembangan Proyek",
+    ],
   },
   {
     number: "02",
-    title: "Data Science & Web Development",
-    period: "Learning Journey",
-    category: "SKILL DEVELOPMENT",
+    title: "Sains Data & Pengembangan Web",
+    period: "Perjalanan Pembelajaran",
+    category: "PENGEMBANGAN KEAHLIAN",
     description:
-      "Building skills in web development, database management, data analytics, and natural language processing.",
+      "Mengembangkan kemampuan dalam pengembangan web, pengelolaan basis data, analisis data, dan pemrosesan bahasa alami.",
     icon: Database,
-    tags: ["Data Analytics", "Database", "Natural Language Processing"],
+    tags: [
+      "Analisis Data",
+      "Basis Data",
+      "Pemrosesan Bahasa Alami",
+    ],
   },
 ];
 
 export default function ExperienceSection() {
+  const certificateImage = `${import.meta.env.BASE_URL}images/sertifikat-revou-data-analytics.webp`;
+
   return (
     <section className="experience-section" id="experience">
       <div className="section-container">
 
-        {/* SECTION HEADING */}
+        {/* JUDUL BAGIAN */}
 
         <motion.div
           className="section-heading"
@@ -44,22 +56,23 @@ export default function ExperienceSection() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <span className="section-label">05 — MY JOURNEY</span>
+          <span className="section-label">
+            05 — PERJALANAN SAYA
+          </span>
 
           <h2>
-            Experience & <span>Activities.</span>
+            Pengalaman & <span>Aktivitas.</span>
           </h2>
 
           <p>
-            My learning journey, academic projects,
-            and continuous development in technology.
+            Perjalanan pembelajaran, proyek akademik,
+            dan pengembangan kemampuan di bidang teknologi.
           </p>
         </motion.div>
 
-        {/* TIMELINE */}
+        {/* TIMELINE PENGALAMAN */}
 
         <div className="experience-timeline">
-
           <div className="experience-timeline-line" />
 
           {experiences.map((item, index) => {
@@ -69,7 +82,10 @@ export default function ExperienceSection() {
               <motion.article
                 className="experience-card"
                 key={item.number}
-                initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
+                initial={{
+                  opacity: 0,
+                  x: index % 2 === 0 ? -30 : 30,
+                }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{
@@ -82,7 +98,6 @@ export default function ExperienceSection() {
                 </div>
 
                 <div className="experience-card-inner">
-
                   <div className="experience-card-top">
                     <div className="experience-icon">
                       <Icon size={23} />
@@ -111,19 +126,98 @@ export default function ExperienceSection() {
                       <span key={tag}>{tag}</span>
                     ))}
                   </div>
-
                 </div>
               </motion.article>
             );
           })}
-
         </div>
 
-        {/* END NOTE */}
+        {/* BAGIAN SERTIFIKASI */}
+
+        <motion.div
+          className="certificate-section"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.6 }}
+        >
+          <div className="certificate-heading">
+            <div className="certificate-heading-icon">
+              <Award size={22} />
+            </div>
+
+            <div>
+              <span className="certificate-label">
+                PENCAPAIAN & SERTIFIKASI
+              </span>
+              <h3>Sertifikat Pelatihan</h3>
+              <p>
+                Bukti partisipasi dalam kegiatan pembelajaran
+                dan pengembangan kompetensi.
+              </p>
+            </div>
+          </div>
+
+          <div className="certificate-card">
+            <a
+              href={certificateImage}
+              target="_blank"
+              rel="noreferrer"
+              className="certificate-image-link"
+              aria-label="Lihat sertifikat RevoU"
+            >
+              <img
+                src={certificateImage}
+                alt="Sertifikat Intro to Data Analytics dari RevoU atas nama Mohamad Dafa Pamungkas"
+                className="certificate-image"
+              />
+
+              <span className="certificate-image-overlay">
+                <ExternalLink size={20} />
+                Lihat Sertifikat
+              </span>
+            </a>
+
+            <div className="certificate-info">
+              <span className="certificate-type">
+                <GraduationCap size={15} />
+                MINI COURSE
+              </span>
+
+              <h4>Intro to Data Analytics</h4>
+
+              <p className="certificate-provider">
+                RevoU
+              </p>
+
+              <div className="certificate-meta">
+                <span>Tanggal Terbit</span>
+                <strong>18 Desember 2026</strong>
+              </div>
+
+              <p className="certificate-description">
+                Mengikuti program mini course selama satu minggu
+                yang berfokus pada pengenalan analisis data.
+              </p>
+
+              <a
+                href={certificateImage}
+                target="_blank"
+                rel="noreferrer"
+                className="certificate-button"
+              >
+                <ExternalLink size={16} />
+                Lihat Sertifikat
+              </a>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* PENUTUP */}
 
         <div className="experience-end-note">
           <span className="status-dot" />
-          <p>Always learning. Always growing.</p>
+          <p>Terus Belajar, Terus Berkembang.</p>
         </div>
 
       </div>

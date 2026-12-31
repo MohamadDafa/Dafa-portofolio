@@ -6,26 +6,26 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 const contacts = [
   {
     title: "Email",
-    description: "Get in touch via email.",
-    label: "Send an email",
+    description: "Hubungi saya melalui email untuk diskusi dan kolaborasi.",
+    label: "Kirim Email",
     icon: Mail,
-    href: "mailto:your-email@gmail.com",
+    href: "mailto:mhmddfa18@gmail.com",
     external: false,
   },
   {
     title: "GitHub",
-    description: "Explore my projects and code.",
-    label: "Visit GitHub",
+    description: "Lihat berbagai proyek, kode, dan hasil pengembangan saya.",
+    label: "Kunjungi GitHub",
     icon: FaGithub,
-    href: "https://github.com/",
+    href: "https://github.com/MohamadDafa",
     external: true,
   },
   {
     title: "LinkedIn",
-    description: "Connect with me professionally.",
-    label: "Visit LinkedIn",
+    description: "Terhubung dengan saya secara profesional.",
+    label: "Kunjungi LinkedIn",
     icon: FaLinkedin,
-    href: "https://linkedin.com/",
+    href: "https://www.linkedin.com/in/mohamad-dafa-pamungkas-600904459/",
     external: true,
   },
 ];
@@ -35,35 +35,53 @@ export default function ContactSection() {
     <section className="contact-section" id="contact">
       <div className="section-container">
 
+        {/* JUDUL BAGIAN */}
+
         <motion.div
           className="section-heading"
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
         >
-          <span className="section-label">06 — GET IN TOUCH</span>
+          <span className="section-label">
+            06 — HUBUNGI SAYA
+          </span>
+
           <h2>
-            Let's Work <span>Together.</span>
+            Mari Terhubung dan <span>Berkolaborasi.</span>
           </h2>
+
           <p>
-            Have an idea, project, or opportunity?
-            Feel free to reach out. I'd love to hear from you.
+            Memiliki ide, proyek, atau peluang kerja sama?
+            Jangan ragu untuk menghubungi saya.
+            Saya terbuka untuk berdiskusi dan berkolaborasi.
           </p>
         </motion.div>
 
-        <div className="contact-intro">
+        {/* PENGANTAR KONTAK */}
+
+        <motion.div
+          className="contact-intro"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+        >
           <div className="contact-intro-icon">
             <Mail size={27} />
           </div>
 
           <div>
-            <h3>Let's start a conversation.</h3>
+            <h3>Mari Mulai Percakapan.</h3>
             <p>
-              I'm open to collaboration, learning opportunities,
-              and meaningful projects.
+              Saya terbuka terhadap peluang kolaborasi,
+              pembelajaran, dan proyek yang bermanfaat.
             </p>
           </div>
-        </div>
+        </motion.div>
+
+        {/* KARTU KONTAK */}
 
         <div className="contact-grid">
           {contacts.map((contact, index) => {
@@ -75,11 +93,15 @@ export default function ContactSection() {
                 href={contact.href}
                 key={contact.title}
                 target={contact.external ? "_blank" : undefined}
-                rel={contact.external ? "noreferrer" : undefined}
+                rel={contact.external ? "noopener noreferrer" : undefined}
+                aria-label={`${contact.label}: ${contact.title}`}
                 initial={{ opacity: 0, y: 25 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.12 }}
+                transition={{
+                  duration: 0.5,
+                  delay: index * 0.12,
+                }}
                 whileHover={{ y: -6 }}
               >
                 <div className="contact-item-top">
@@ -87,10 +109,14 @@ export default function ContactSection() {
                     <Icon size={23} />
                   </div>
 
-                  <ArrowUpRight size={19} className="contact-arrow" />
+                  <ArrowUpRight
+                    size={19}
+                    className="contact-arrow"
+                  />
                 </div>
 
                 <h3>{contact.title}</h3>
+
                 <p>{contact.description}</p>
 
                 <span className="contact-action">
@@ -102,9 +128,11 @@ export default function ContactSection() {
           })}
         </div>
 
+        {/* CATATAN PENUTUP */}
+
         <div className="contact-bottom-note">
           <span className="status-dot" />
-          Open to new opportunities and collaborations
+          Terbuka untuk peluang dan kolaborasi baru.
         </div>
 
       </div>
