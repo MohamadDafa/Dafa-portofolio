@@ -11,6 +11,8 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { motion } from "framer-motion";
 
 const HeroSection = () => {
+  const fotoProfil = `${import.meta.env.BASE_URL}images/dafa-profile.jpg`;
+
   const scrollToProjects = () => {
     document.getElementById("projects")?.scrollIntoView({
       behavior: "smooth",
@@ -22,7 +24,7 @@ const HeroSection = () => {
     <section id="home" className="hero-section">
       <div className="hero-container">
 
-        {/* LEFT CONTENT */}
+        {/* KONTEN SEBELAH KIRI */}
 
         <motion.div
           className="hero-content"
@@ -32,11 +34,13 @@ const HeroSection = () => {
         >
           <span className="hero-label">
             <span className="status-dot" />
-            WELCOME TO MY PORTFOLIO
+            SELAMAT DATANG DI PORTOFOLIO SAYA
           </span>
 
           <div className="hero-intro">
-            <span className="hero-greeting">Hello, I'm</span>
+            <span className="hero-greeting">
+              Halo, saya
+            </span>
 
             <h1>
               Mohamad Dafa
@@ -47,16 +51,16 @@ const HeroSection = () => {
 
           <div className="hero-role">
             <Code2 size={19} />
-            <h2>Data Science & Web Developer</h2>
+            <h2>Pengembang Web & Data Science</h2>
           </div>
 
           <p className="hero-description">
-            I transform data into meaningful insights and
-            build modern digital experiences through
-            technology, creativity, and continuous learning.
+            Saya mengolah data menjadi informasi yang bermakna
+            serta membangun pengalaman digital modern melalui
+            teknologi, kreativitas, dan proses belajar berkelanjutan.
           </p>
 
-          {/* BUTTONS */}
+          {/* TOMBOL */}
 
           <div className="hero-buttons">
             <button
@@ -64,25 +68,25 @@ const HeroSection = () => {
               className="hero-btn-primary"
               onClick={scrollToProjects}
             >
-              Explore My Projects
+              Lihat Proyek Saya
               <ArrowRight size={18} />
             </button>
 
             <a
-              href="/cv/dafa-cv.pdf"
-              download="Mohamad-Dafa-Pamungkas-CV.pdf"
+              href={`${import.meta.env.BASE_URL}cv/dafa-cv.pdf`}
+              download="CV-Mohamad-Dafa-Pamungkas.pdf"
               className="hero-btn-secondary"
             >
               <Download size={18} />
-              Download CV
+              Unduh CV
             </a>
           </div>
 
-          {/* SOCIAL MEDIA */}
+          {/* MEDIA SOSIAL */}
 
           <div className="hero-social-area">
             <span className="hero-social-label">
-              FIND ME ON
+              TEMUKAN SAYA DI
             </span>
 
             <div className="hero-socials">
@@ -107,68 +111,42 @@ const HeroSection = () => {
           </div>
         </motion.div>
 
-        {/* RIGHT VISUAL - PROFILE PHOTO */}
+        {/* FOTO PROFIL SEBELAH KANAN */}
 
         <motion.div
           className="hero-visual hero-photo-visual"
-          initial={{ opacity: 0, x: 40, scale: 0.95 }}
-          animate={{ opacity: 1, x: 0, scale: 1 }}
+          initial={{ opacity: 0, x: 40 }}
+          animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.9, delay: 0.2 }}
         >
-          {/* BACKGROUND EFFECTS */}
+          <div className="hero-photo-glow" />
 
-          <div className="hero-orbit hero-orbit-one" />
-          <div className="hero-orbit hero-orbit-two" />
-          <div className="hero-glow" />
-
-          {/* PROFILE FRAME */}
-
-          <div className="hero-profile-frame">
-
-            {/* TOP BAR */}
-
-            <div className="hero-profile-top">
-              <div className="hero-window-dots">
-                <span />
-                <span />
-                <span />
-              </div>
-
-              <span className="hero-profile-label">
-                developer.profile
-              </span>
-
-              <Sparkles size={16} />
-            </div>
-
-            {/* PROFILE IMAGE */}
-
-            <div className="hero-photo-wrapper">
-  <img
-    src="/images/dafa-profile.jpg"
-    alt="Mohamad Dafa Pamungkas"
-    className="hero-profile-photo"
-  />
-</div>
-
-            {/* PROFILE FOOTER */}
-
-            <div className="hero-profile-footer">
-              <div>
-                <span className="hero-profile-name">
-                  Mohamad Dafa Pamungkas
-                </span>
-
-                <span className="hero-profile-caption">
-                  Data Science & Web Developer
-                </span>
-              </div>
-
-              <Sparkles size={20} />
-            </div>
+          <div className="hero-photo-wrapper">
+            <img
+              src={fotoProfil}
+              alt="Foto Mohamad Dafa Pamungkas"
+              className="hero-profile-photo"
+              onError={(e) => {
+                console.error("Foto profil tidak ditemukan:", fotoProfil);
+                e.currentTarget.style.display = "none";
+              }}
+            />
           </div>
 
-          {/* WEB DEVELOPMENT CARD */}
+          {/* KETERANGAN FOTO */}
+
+          <div className="hero-photo-caption">
+            <span className="status-dot" />
+
+            <div>
+              <strong>Mohamad Dafa Pamungkas</strong>
+              <span>Pengembang Web & Data Science</span>
+            </div>
+
+            <Sparkles size={19} />
+          </div>
+
+          {/* KARTU TEKNOLOGI */}
 
           <motion.div
             className="hero-floating-card hero-floating-top"
@@ -184,12 +162,10 @@ const HeroSection = () => {
             </div>
 
             <div>
-              <strong>Web Development</strong>
-              <span>Building digital experiences</span>
+              <strong>Pengembangan Web</strong>
+              <span>Membangun pengalaman digital</span>
             </div>
           </motion.div>
-
-          {/* DATA SCIENCE CARD */}
 
           <motion.div
             className="hero-floating-card hero-floating-bottom"
@@ -206,28 +182,17 @@ const HeroSection = () => {
 
             <div>
               <strong>Data Science</strong>
-              <span>Discovering meaningful insights</span>
+              <span>Menemukan wawasan dari data</span>
             </div>
           </motion.div>
-
-          {/* DECORATIONS */}
-
-          <span className="hero-decoration hero-decoration-one">
-            {"<"}
-          </span>
-
-          <span className="hero-decoration hero-decoration-two">
-            {" />"}
-          </span>
-
         </motion.div>
       </div>
 
-      {/* SCROLL INDICATOR */}
+      {/* INDIKATOR SCROLL */}
 
       <div className="hero-scroll-indicator">
         <span />
-        SCROLL TO EXPLORE
+        GULIR UNTUK MENJELAJAHI
       </div>
     </section>
   );

@@ -22,12 +22,12 @@ const Navbar = ({ theme, toggleTheme }) => {
   const location = useLocation();
 
   const navLinks = [
-    { name: "Home", id: "home" },
-    { name: "About", id: "about" },
-    { name: "Skills", id: "skills" },
-    { name: "Projects", id: "projects" },
-    { name: "Experience", id: "experience" },
-    { name: "Contact", id: "contact" },
+    { name: "Beranda", id: "home" },
+    { name: "Tentang", id: "about" },
+    { name: "Keahlian", id: "skills" },
+    { name: "Proyek", id: "projects" },
+    { name: "Pengalaman", id: "experience" },
+    { name: "Kontak", id: "contact" },
   ];
 
   const closeMenu = () => {
@@ -87,8 +87,9 @@ const Navbar = ({ theme, toggleTheme }) => {
             <Code2 size={22} />
           </span>
 
-          <span>
-            DAFA<span className="logo-dot">.</span>
+          <span className="navbar-brand-text">
+            Mohamad Dafa
+            <span className="logo-dot"> - Portofolio</span>
           </span>
         </Link>
 
