@@ -1,0 +1,42 @@
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 50px 6%;
+  }
+
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .hero-content h1 {
+    font-size: 42px;
+  }
+
+  .hero-content h2 {
+    font-size: 18px;
+  }
+
+  .hero-visual {
+    min-height: 280px;
+  }
+
+  .hero-card {
+    width: 260px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content h1 {
+    font-size: 36px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .btn-primary,
+  .btn-outline {
+    width: 100%;
+  }
+}

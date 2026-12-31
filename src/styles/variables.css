@@ -1,0 +1,49 @@
+
+/* =====================================
+   DARK THEME - MIDNIGHT GREEN
+===================================== */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-primary: #080e0c;
+  --bg-secondary: #0d1713;
+  --surface: rgba(17, 29, 23, 0.88);
+  --surface-hover: #1b3025;
+
+  --text-primary: #f3faf6;
+  --text-secondary: #a2b8aa;
+
+  --accent: #79e6ad;
+  --accent-hover: #50d895;
+
+  --border-color: rgba(121, 230, 173, 0.13);
+  --glass-bg: rgba(12, 24, 18, 0.78);
+
+  --shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+}
+
+/* =====================================
+   LIGHT THEME
+===================================== */
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-primary: #F5F7FA;
+  --bg-secondary: #EDF1F4;
+  --surface: #FFFFFF;
+  --surface-hover: #F0F5F2;
+
+  --text-primary: #17212B;
+  --text-secondary: #687582;
+
+  --accent: #168653;
+  --accent-hover: #116B42;
+
+  --border-color: rgba(0, 0, 0, 0.10);
+  --glass-bg: rgba(255, 255, 255, 0.76);
+
+  --shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
